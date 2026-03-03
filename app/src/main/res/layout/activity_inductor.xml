@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.InductorActivity"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Inductor Calculator"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
+
+    <RadioGroup
+        android:id="@+id/radio_group_inductor_type"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+
+        <RadioButton
+            android:id="@+id/radio_inductance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Inductance Calculation"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/radio_inductive_reactance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Inductive Reactance" />
+
+        <RadioButton
+            android:id="@+id/radio_energy_storage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Energy Storage" />
+
+        <RadioButton
+            android:id="@+id/radio_rl_circuit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RL Circuit Analysis" />
+
+    </RadioGroup>
+
+    <!-- Inductance Container -->
+    <LinearLayout
+        android:id="@+id/container_inductance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="16dp">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Number of Turns (N)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_turns"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Core Area (m²)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_core_area"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Core Length (m)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_core_length"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Relative Permeability µr">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_permeability"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+    <!-- Inductive Reactance Container -->
+    <LinearLayout
+        android:id="@+id/container_inductive_reactance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="16dp"
+        android:visibility="gone">
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Inductance (mH)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_inductance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Frequency (Hz)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_frequency_reactance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+        <!-- Energy Storage Container -->
+        <LinearLayout
+            android:id="@+id/container_energy_storage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Inductance (mH)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_inductance_energy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Current (A)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_current"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- RL Circuit Container -->
+        <LinearLayout
+            android:id="@+id/container_rl_circuit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Resistance (Ω)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_resistance_rl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Inductance (mH)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_inductance_rl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_formula"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Formula will appear here"
+            android:textSize="14sp"
+            android:background="@drawable/formulat_background"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="monospace" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btn_calculate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Calculate"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btn_clear"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Clear"
+                android:layout_marginStart="8dp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Inductor calculation results will appear here"
+            android:textSize="14sp"
+            android:background="@drawable/result_background"
+            android:padding="12dp"
+            android:fontFamily="monospace" />
+
+    </LinearLayout>
+
+</ScrollView>

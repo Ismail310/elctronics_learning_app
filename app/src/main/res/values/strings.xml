@@ -1,0 +1,156 @@
+<resources>
+    <string name="app_name">TechCircuit</string>
+
+    <!-- Existing strings -->
+    <string name="calculators">Calculators</string>
+    <string name="exercises">Exercises</string>
+    <string name="projects">Projects</string>
+    <string name="resources">Resources</string>
+    <string name="premium">Premium</string>
+
+    <!-- New calculator strings -->
+    <string name="fourier_series">Fourier Series</string>
+    <string name="transforms">Transforms</string>
+    <string name="current_divider">Current Divider</string>
+    <string name="equivalent_resistance">Equivalent Resistance</string>
+
+    <!-- Fourier Series strings -->
+    <string name="trigonometric_form">Trigonometric Form</string>
+    <string name="exponential_form">Exponential Form</string>
+    <string name="compact_form">Compact Form</string>
+    <string name="function_type">Function Type</string>
+    <string name="period">Period (T)</string>
+    <string name="amplitude">Amplitude (A)</string>
+    <string name="harmonics">Number of Harmonics</string>
+
+    <!-- Transform strings -->
+    <string name="fourier_transform">Fourier Transform</string>
+    <string name="laplace_transform">Laplace Transform</string>
+    <string name="z_transform">Z-Transform</string>
+    <string name="parameter_a">Parameter A</string>
+    <string name="parameter_b">Parameter B</string>
+    <string name="variable">Variable</string>
+
+    <!-- Current Divider strings -->
+    <string name="total_current">Total Current (I)</string>
+    <string name="number_of_resistors">Number of Resistors</string>
+
+    <!-- Equivalent Resistance strings -->
+    <string name="series_connection">Series Connection</string>
+    <string name="parallel_connection">Parallel Connection</string>
+    <string name="mixed_connection">Mixed Connection</string>
+    <string name="connection_type">Connection Type</string>
+
+    <!-- Common strings -->
+    <!--    <string name="calculate">Calculate</string>-->
+    <!--    <string name="clear">Clear</string>-->
+    <string name="result">Result</string>
+    <string name="formula">Formula</string>
+
+    <!-- Datasheet strings -->
+    <string name="search_components">Search components</string>
+    <string name="recently_viewed">Recently Viewed</string>
+    <string name="categories">Categories</string>
+    <string name="popular_components">Popular Components</string>
+    <string name="component_icon">Component Icon</string>
+    <string name="category_icon">Category Icon</string>
+    <string name="arrow_right">Arrow Right</string>
+    <string name="no_results_found">No results found</string>
+    <string name="microcontrollers">Microcontrollers</string>
+    <string name="voltage_regulators">Voltage Regulators</string>
+    <string name="timers">Timers</string>
+    <string name="sensors">Sensors</string>
+
+    <!-- Spinner arrays -->
+    <string-array name="resistor_count_array">
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+    </string-array>
+
+    <string-array name="function_types">
+        <item>Square Wave</item>
+        <item>Sawtooth Wave</item>
+        <item>Triangle Wave</item>
+        <item>Half-wave Rectified Sine</item>
+        <item>Full-wave Rectified Sine</item>
+    </string-array>
+
+    <string-array name="transform_functions">
+        <item>Unit Step u(t)</item>
+        <item>Exponential e^(-at)</item>
+        <item>Sine sin(ωt)</item>
+        <item>Cosine cos(ωt)</item>
+        <item>Ramp t·u(t)</item>
+        <item>Impulse δ(t)</item>
+        <item>Exponential Sine e^(-at)sin(ωt)</item>
+        <item>Exponential Cosine e^(-at)cos(ωt)</item>
+    </string-array>
+
+
+    <!-- Calculator Titles -->
+    <string name="ohms_law">Ohm\'s Law</string>
+    <string name="led_resistor">LED Resistor</string>
+    <string name="voltage_divider">Voltage Divider</string>
+    <string name="frequency_calc">Frequency Calculator</string>
+    <string name="power_calc">Power Calculator</string>
+    <string name="component_calc">Component Calculator</string>
+    <string name="capacitor_calc">Capacitor Calculator</string>
+    <string name="inductor_calc">Inductor Calculator</string>
+    <string name="transformer_calc">Transformer Calculator</string>
+    <string name="filter_design">Filter Design</string>
+    <string name="opamp_calc">Op-Amp Calculator</string>
+    <string name="transmission_line">Transmission Line</string>
+    <string name="digital_logic">Digital Logic</string>
+
+    <!-- Common Actions -->
+    <string name="calculate">Calculate</string>
+    <string name="clear">Clear</string>
+    <string name="simplify">Simplify</string>
+    <string name="analyze">Analyze</string>
+
+    <!-- Units -->
+    <string name="volts">V</string>
+    <string name="amperes">A</string>
+    <string name="ohms">Ω</string>
+    <string name="watts">W</string>
+    <string name="hertz">Hz</string>
+    <string name="farads">F</string>
+    <string name="henries">H</string>
+    <string name="decibels">dB</string>
+
+    <!-- Error Messages -->
+    <string name="error_empty_fields">Please fill in all required fields</string>
+    <string name="error_invalid_number">Please enter a valid number</string>
+    <string name="error_calculation">Error in calculation</string>
+    <string name="error_division_by_zero">Division by zero error</string>
+
+    <!-- Hints -->
+    <string name="hint_voltage">Enter voltage</string>
+    <string name="hint_current">Enter current</string>
+    <string name="hint_resistance">Enter resistance</string>
+    <string name="hint_power">Enter power</string>
+    <string name="hint_frequency">Enter frequency</string>
+    <string name="hint_capacitance">Enter capacitance</string>
+    <string name="hint_inductance">Enter inductance</string>
+
+    <!-- Descriptions -->
+    <string name="desc_ohms_law">Calculate voltage, current, resistance using Ohm\'s Law</string>
+    <string name="desc_led_resistor">Calculate series resistor values for LEDs</string>
+    <string name="desc_voltage_divider">Calculate output voltage in voltage divider circuits</string>
+    <string name="desc_frequency">Calculate frequency, period, and related parameters</string>
+    <string name="desc_power">Calculate power consumption and efficiency</string>
+    <string name="desc_component">Find standard component values and tolerances</string>
+    <string name="desc_capacitor">Capacitance and reactance calculations</string>
+    <string name="desc_inductor">Inductance and reactance calculations</string>
+    <string name="desc_transformer">Transformer design and analysis</string>
+    <string name="desc_filter">Active and passive filter design</string>
+    <string name="desc_opamp">Operational amplifier circuit calculations</string>
+    <string name="desc_transmission_line">Transmission line analysis and impedance matching</string>
+    <string name="desc_digital_logic">Boolean algebra, logic gates, and digital timing</string>
+
+</resources>

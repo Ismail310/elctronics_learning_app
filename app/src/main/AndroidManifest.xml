@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Electronica"
+        tools:targetApi="31">
+        <activity
+            android:name=".Activities.PinoutsDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.DatasheetDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.SettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.DigitalLogicActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.TransmissionLineActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.OpAmpActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.FilterDesignActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.TransformerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.InductorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.CapacitorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.EquivalentResistanceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.CurrentDividerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.TransformsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.FourierSeriesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.ComponentActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.PowerCalcActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.FrequencyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.ResistorsCalcActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.OhmsCalcActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Activities.VoltageDividerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

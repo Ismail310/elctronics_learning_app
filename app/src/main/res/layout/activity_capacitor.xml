@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.CapacitorActivity"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Capacitor Calculator"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <RadioGroup
+            android:id="@+id/radio_group_capacitor_type"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/radio_capacitance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Capacitance Calculation"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/radio_reactance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Capacitive Reactance" />
+
+            <RadioButton
+                android:id="@+id/radio_energy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Energy Storage" />
+
+            <RadioButton
+                android:id="@+id/radio_time_constant"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="RC Time Constant" />
+
+        </RadioGroup>
+
+        <!-- Capacitance Container -->
+        <LinearLayout
+            android:id="@+id/container_capacitance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Plate Area (m²)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_plate_area"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Distance (m)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_distance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Relative Permittivity εr">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_permittivity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- Reactance Container -->
+        <LinearLayout
+            android:id="@+id/container_reactance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Capacitance (µF)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_capacitance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Frequency (Hz)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_frequency"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- Energy Container -->
+        <LinearLayout
+            android:id="@+id/container_energy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Capacitance (µF)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_capacitance_energy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Voltage (V)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_voltage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- Time Constant Container -->
+        <LinearLayout
+            android:id="@+id/container_time_constant"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Resistance (Ω)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_resistance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Capacitance (µF)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_capacitance_rc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_formula"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Formula will appear here"
+            android:textSize="14sp"
+            android:background="@drawable/formulat_background"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="monospace" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btn_calculate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Calculate"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btn_clear"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Clear"
+                android:layout_marginStart="8dp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Capacitor calculation results will appear here"
+            android:textSize="14sp"
+            android:background="@drawable/result_background"
+            android:padding="12dp"
+            android:fontFamily="monospace" />
+
+    </LinearLayout>
+
+</ScrollView>

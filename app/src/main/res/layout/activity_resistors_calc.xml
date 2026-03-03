@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="#f5f5f5">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical">
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="LED Resistor Calculator"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#FF5722"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Formula Display -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="4dp">
+
+      <TextView
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="R = (Vs - Vled) ÷ Iled\n\nVs = Supply Voltage\nVled = LED Forward Voltage\nIled = LED Current"
+          android:textSize="14sp"
+          android:textStyle="bold"
+          android:gravity="center"
+          android:padding="16dp"
+          android:background="#fff3e0" />
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Input Fields -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="4dp">
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical"
+          android:padding="16dp">
+
+        <!-- Supply Voltage Input -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="Supply Voltage (V)"
+            app:endIconMode="clear_text">
+
+          <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/edit_supply_voltage"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:inputType="numberDecimal" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- LED Voltage Input -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="LED Forward Voltage (V)"
+            app:endIconMode="clear_text">
+
+          <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/edit_led_voltage"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:inputType="numberDecimal" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- LED Current Input -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="LED Current (mA)"
+            app:endIconMode="clear_text">
+
+          <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/edit_led_current"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:inputType="numberDecimal" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+      </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Common LED Values -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="4dp">
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical"
+          android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Common LED Values:"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Red LED: 1.8-2.2V, 20mA\nGreen LED: 2.0-2.4V, 20mA\nBlue LED: 3.0-3.4V, 20mA\nWhite LED: 3.0-3.4V, 20mA\nYellow LED: 2.0-2.2V, 20mA"
+            android:textSize="12sp"
+            android:lineSpacingExtra="2dp" />
+
+      </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Calculate Buttons -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="4dp">
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="horizontal"
+          android:padding="16dp">
+
+        <Button
+            android:id="@+id/btn_calculate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Calculate"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="#4CAF50" />
+
+        <Button
+            android:id="@+id/btn_clear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Clear"
+            android:layout_marginStart="8dp"
+            android:backgroundTint="#F44336" />
+
+      </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Result Display -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="4dp">
+
+      <TextView
+          android:id="@+id/text_result"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="Result will appear here"
+          android:textSize="16sp"
+          android:textStyle="bold"
+          android:gravity="center"
+          android:padding="20dp"
+          android:background="#e8f5e8"
+          android:textColor="#2e7d32" />
+
+    </androidx.cardview.widget.CardView>
+
+  </LinearLayout>
+
+</ScrollView>

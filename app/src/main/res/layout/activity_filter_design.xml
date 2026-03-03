@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Filter Design Calculator"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <RadioGroup
+            android:id="@+id/radio_group_filter_type"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/radio_low_pass"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Low Pass Filter"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/radio_high_pass"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="High Pass Filter" />
+
+            <RadioButton
+                android:id="@+id/radio_band_pass"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Band Pass Filter" />
+
+            <RadioButton
+                android:id="@+id/radio_band_stop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Band Stop Filter" />
+
+        </RadioGroup>
+
+        <RadioGroup
+            android:id="@+id/radio_group_filter_implementation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/radio_passive"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Passive (RC/LC)"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/radio_active"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Active (Op-Amp)" />
+
+        </RadioGroup>
+
+        <RadioGroup
+            android:id="@+id/radio_group_response"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Filter Response:"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <RadioButton
+                android:id="@+id/radio_butterworth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Butterworth"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/radio_chebyshev"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Chebyshev" />
+
+            <RadioButton
+                android:id="@+id/radio_bessel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bessel" />
+
+        </RadioGroup>
+
+        <!-- Common Filter Parameters -->
+        <LinearLayout
+            android:id="@+id/container_common_params"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Cutoff Frequency (Hz)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_cutoff_frequency"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Gain (dB) - For Active Filters">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_gain"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- Band Pass/Stop Specific -->
+        <LinearLayout
+            android:id="@+id/container_band_params"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Lower Cutoff Frequency (Hz)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_lower_cutoff"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Upper Cutoff Frequency (Hz)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_upper_cutoff"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Quality Factor (Q)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_quality_factor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- Filter Order Spinner -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Filter Order:"
+                android:textStyle="bold"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="16dp" />
+
+            <Spinner
+                android:id="@+id/spinner_order"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+        </LinearLayout>
+
+        <!-- Add Ripple container for Chebyshev filters -->
+        <LinearLayout
+            android:id="@+id/container_ripple"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Ripple (dB)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_ripple"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- Add bandwidth field -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Bandwidth (Hz) - For Band Filters">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_bandwidth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+
+        <!-- Add component cards -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_active_components"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Active Filter Components"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- Add active filter specific components here -->
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_passive_components"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Passive Filter Components"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- Add passive filter specific components here -->
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Component Values -->
+        <LinearLayout
+            android:id="@+id/container_component_values"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Resistance (Ω) - Optional">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_resistance_filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Capacitance (µF) - Optional">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_capacitance_filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Inductance (mH) - Optional">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_inductance_filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_formula"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Formula will appear here"
+            android:textSize="14sp"
+            android:background="@drawable/formulat_background"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="monospace" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btn_calculate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Calculate"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btn_design"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Design"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+            <Button
+                android:id="@+id/btn_clear"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Clear"
+                android:layout_marginStart="4dp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Filter design results will appear here"
+            android:textSize="14sp"
+            android:background="@drawable/result_background"
+            android:padding="12dp"
+            android:fontFamily="monospace" />
+
+    </LinearLayout>
+
+</ScrollView>

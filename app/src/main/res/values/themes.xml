@@ -1,0 +1,74 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Electronica" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary</item>
+        <item name="colorAccent">@color/icon_tint</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/primary</item>
+    </style>
+
+    <style name="Theme.Electronica" parent="Base.Theme.Electronica" />
+
+    !-- Card Styles -->
+    <style name="CardViewStyle">
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="android:layout_marginBottom">@dimen/margin_medium</item>
+    </style>
+
+    <!-- Text Styles -->
+    <style name="TitleTextStyle">
+        <item name="android:textSize">@dimen/text_size_header</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_marginBottom">@dimen/margin_medium</item>
+    </style>
+
+    <style name="SectionHeaderStyle">
+        <item name="android:textSize">@dimen/text_size_large</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:layout_marginBottom">@dimen/margin_small</item>
+    </style>
+
+    <style name="FormulaTextStyle">
+        <item name="android:textSize">@dimen/text_size_medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">@dimen/padding_medium</item>
+        <item name="android:background">@color/formula_background</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <style name="ResultTextStyle">
+        <item name="android:textSize">@dimen/text_size_medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:padding">@dimen/padding_medium</item>
+        <item name="android:background">@color/result_background</item>
+        <item name="android:textColor">@color/text_result</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <!-- Button Styles -->
+    <style name="CalculateButtonStyle">
+        <item name="android:backgroundTint">@color/button_calculate</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:layout_height">@dimen/button_height</item>
+    </style>
+
+    <style name="ClearButtonStyle">
+        <item name="android:backgroundTint">@color/button_clear</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:layout_height">@dimen/button_height</item>
+    </style>
+
+    <!-- Input Layout Styles -->
+    <style name="InputLayoutStyle">
+        <item name="android:layout_marginBottom">@dimen/margin_small</item>
+        <item name="endIconMode">clear_text</item>
+    </style>
+
+</resources>

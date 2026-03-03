@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Op-Amp Calculator"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
+
+    <RadioGroup
+        android:id="@+id/radio_group_opamp_config"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+
+        <RadioButton
+            android:id="@+id/radio_inverting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Inverting Amplifier"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/radio_non_inverting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Non-Inverting Amplifier" />
+
+        <RadioButton
+            android:id="@+id/radio_differential"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Differential Amplifier" />
+
+        <RadioButton
+            android:id="@+id/radio_integrator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Integrator" />
+        <!-- ADD THESE MISSING RADIOBUTTONS -->
+        <RadioButton
+            android:id="@+id/radio_summing"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Summing Amplifier" />
+
+        <RadioButton
+            android:id="@+id/radio_differentiator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Differentiator" />
+        <RadioButton
+            android:id="@+id/radio_comparator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Comparator" />
+
+    </RadioGroup>
+
+    <!-- Inverting/Non-Inverting Container -->
+    <LinearLayout
+        android:id="@+id/container_basic_amp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="16dp">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Input Resistance Rin (kΩ)">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_input_resistance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="numberDecimal" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Feedback Resistance Rf (kΩ)">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_feedback_resistance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="numberDecimal" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Input Voltage Vin (V)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edit_input_voltage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+        <!-- Differential Amplifier Container -->
+        <LinearLayout
+            android:id="@+id/container_differential"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="R1 (kΩ)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_r1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="R2 (kΩ)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_r2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="R3 (kΩ)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_r3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="R4 (kΩ)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_r4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="V1 (V)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_v1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="V2 (V)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_v2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- Integrator/Differentiator Container -->
+        <LinearLayout
+            android:id="@+id/container_integrator_diff"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Resistance R (kΩ)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_resistance_rc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Capacitance C (µF)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_capacitance_rc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Frequency (Hz) - Optional">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edit_frequency_rc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_formula"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Formula will appear here"
+            android:textSize="14sp"
+            android:background="@drawable/formulat_background"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="monospace" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btn_calculate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Calculate"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btn_clear"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Clear"
+                android:layout_marginStart="8dp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Op-Amp calculation results will appear here"
+            android:textSize="14sp"
+            android:background="@drawable/result_background"
+            android:padding="12dp"
+            android:fontFamily="monospace" />
+
+    </LinearLayout>
+
+
+</ScrollView>
